@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Timlin Lupus and Lupus Nephritis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;600&family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Research</div>
+    <h1>Advancing lupus nephritis care</h1>
+    <p class="lede">Better tools for watching the kidneys could mean fewer biopsies and earlier treatment. That's the goal of our research.</p>
+  </div>
+</section>
+
+<section class="band" id="mri">
+  <div class="wrap split">
+    <div>
+      <span class="pill" style="border-color:var(--line);color:inherit"><span class="dot"></span>Recruiting soon</span>
+      <h2 style="margin-top:16px">MRI study of lupus nephritis</h2>
+      <p>Dr. Timlin is planning a study that uses MRI to look at the kidneys of people with lupus nephritis. The aim is to learn whether imaging can help track kidney inflammation and response to treatment without repeated biopsies.</p>
+      <p>We'll be enrolling participants soon. If you have lupus nephritis and want to hear when the study opens, let our office know.</p>
+      <div class="btns">
+        <a class="btn primary" href="contact.html">Contact us about the study</a>
+      </div>
+    </div>
+    <div>
+    <img class="photo wide" src="images/mri.jpg" alt="An MRI scanner in a quiet imaging suite" style="margin-bottom:20px">
+    <div class="card">
+      <h3>What to know</h3>
+      <ul class="checks" style="margin-top:14px">
+        <li>Taking part is voluntary and won't affect your regular care.</li>
+        <li>Eligibility details will be shared when enrollment opens.</li>
+        <li>Call <span data-site="phone"></span> to be added to the interest list.</li>
+      </ul>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="band plum" id="donate">
+  <div class="wrap split" style="align-items:center">
+    <div>
+      <img class="photo wide" src="images/research.jpg" alt="A researcher studying kidney tissue images on a monitor" style="margin-bottom:24px;border-color:rgba(255,255,255,.2)">
+      <h2>Support lupus research</h2>
+      <p class="lede">Your gift helps fund research into better ways to diagnose and treat lupus nephritis.</p>
+    </div>
+    <div>
+      <div class="btns" style="margin-top:0">
+        <a class="btn coral" id="donateBtn" href="contact.html" target="_self">Donate</a>
+      </div>
+      <p class="small" id="donateNote" style="color:#e6d2e3;margin-top:14px">Online giving is coming soon. To give now, contact our office.</p>
+    </div>
+  </div>
+</section>
+
+<script src="site.js"></script>
+<script>
+{
+  if (SITE.donateUrl) {
+    const btn = document.getElementById("donateBtn");
+    btn.href = SITE.donateUrl;
+    btn.target = "_blank";
+    btn.rel = "noopener";
+    document.getElementById("donateNote").hidden = true;
+  }
+}
+</script>
+</body>
+</html>

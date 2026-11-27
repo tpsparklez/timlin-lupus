@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Timlin Lupus and Lupus Nephritis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;600&family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="wrap meet">
+    <img class="portrait" src="images/dr-timlin.jpg" alt="Dr. Homa Timlin">
+    <div>
+      <div class="eyebrow">About us</div>
+      <h1>Dr. Homa Timlin, MD, MSc, MRCP, CCST</h1>
+      <p class="lede">Rheumatologist · Lupus and lupus nephritis</p>
+      <p>Board certified in rheumatology · Assistant Professor of Medicine, Johns Hopkins University School of Medicine</p>
+      <p class="small">Speaks English, Farsi and Romanian</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <p>Dr. Timlin is a board-certified rheumatologist whose practice focuses on lupus and lupus nephritis. She is an Assistant Professor of Medicine at the Johns Hopkins University School of Medicine.</p>
+      <p>She trained in Romania, the United Kingdom and the United States. She completed rheumatology fellowships at Oxford University Hospitals and Johns Hopkins, followed by a lupus fellowship at the Johns Hopkins Lupus Center.</p>
+      <p>Her research focuses on lupus nephritis. She leads a large lupus cohort at Johns Hopkins Bayview and is planning a study that uses MRI to look at the kidneys in lupus nephritis. She also serves as medical chair of the local chapter of the Lupus Foundation of America.</p>
+    </div>
+    <div class="card">
+      <h3>Training &amp; credentials</h3>
+      <ul class="checks" style="margin-top:14px">
+        <li>MD, Carol Davila University of Medicine &amp; Pharmacy</li>
+        <li>MSc, Clinical Immunology, King's College London</li>
+        <li>Internal Medicine residency, NYC Health + Hospitals/Lincoln</li>
+        <li>Rheumatology fellowships, Oxford University Hospitals and Johns Hopkins</li>
+        <li>Board certified in Rheumatology (ABIM)</li>
+        <li>Member of the Royal College of Physicians, UK (MRCP)</li>
+        <li>Certificate of Completion of Specialist Training, UK (CCST)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band petal">
+  <div class="wrap split" style="align-items:center">
+    <h2>Our approach</h2>
+    <p class="lede" style="margin:0">We take time to explain your diagnosis, involve you in every treatment decision, and keep your other doctors informed. Our goal is to control lupus early and protect your long-term health.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Find us</h2>
+    <p class="lede"><span data-site="address"></span>. We're in the Seven Square Medical Office Park, next to MedStar Franklin Square.</p>
+    <div class="mapbox">
+      <iframe id="map" title="Satellite map of the office location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="btns"><a class="btn primary" data-map href="#" target="_blank" rel="noopener">Open in Google Maps</a></div>
+  </div>
+</section>
+
+<script src="site.js"></script>
+<script>
+{
+  // Satellite view (t=k) of the office address, zoomed in close (z=18)
+  const q = encodeURIComponent(`${SITE.street.split(",")[0]}, ${SITE.city}`); // street without unit # maps more reliably
+  document.getElementById("map").src = `https://maps.google.com/maps?q=${q}&t=k&z=18&output=embed`;
+}
+</script>
+</body>
+</html>

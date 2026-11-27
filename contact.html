@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Timlin Lupus and Lupus Nephritis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;600&family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Contact us</div>
+    <h1>Get in touch</h1>
+    <p class="lede">New patients, please call to schedule your first appointment.</p>
+    <p><span class="phone-big" data-site="phone"></span></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="card">
+      <h3>Office</h3>
+      <p><strong data-site="address"></strong></p>
+      <p>Seven Square Medical Office Park, next to MedStar Franklin Square.</p>
+      <div class="btns" style="margin-top:14px"><a class="btn ghost" data-map href="#" target="_blank" rel="noopener">Get directions</a></div>
+      <h3 style="margin-top:28px">Hours</h3>
+      <div class="hours" id="hours" style="font-size:16px"></div>
+      <h3 style="margin-top:28px">Phone, fax &amp; email</h3>
+      <p>Phone: <span data-site="phone"></span><br>Fax: <span data-site="fax"></span><br>Email: <span data-site="email"></span></p>
+      <p class="small" style="margin-top:16px">After hours, leave a detailed message and we'll return your call the next business day. For emergencies, call 911 or go to the nearest emergency room.</p>
+    </div>
+
+    <div>
+      <h2>Send us a message</h2>
+      <p class="small">For general questions only. Please don't include medical details here.</p>
+      <form id="contact" novalidate>
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <div class="fields">
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>Message<textarea name="message" required></textarea></label>
+        <div id="msg" class="notice" hidden></div>
+        <div><button class="btn primary" type="submit">Send message</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script src="site.js"></script>
+<script>
+{
+  document.getElementById("hours").innerHTML =
+    SITE.hours.map(([d, h]) => `<span>${d}</span><span>${h}</span>`).join("");
+
+  const form = document.getElementById("contact");
+  const msg = document.getElementById("msg");
+
+  function show(text, ok) {
+    msg.hidden = false;
+    msg.className = "notice" + (ok ? " ok" : "");
+    msg.textContent = text;
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const missing = [...form.querySelectorAll("[required]")].filter(i => !i.value.trim());
+    if (missing.length) { missing[0].focus(); show("Please add your name, email and a message."); return; }
+
+    if (!SITE.formEndpoint) {
+      show(`Online messages aren't set up yet. Please call ${SITE.phone} or email ${SITE.email}.`);
+      return;
+    }
+    try {
+      const res = await fetch(SITE.formEndpoint, { method: "POST", body: new FormData(form) });
+      if (!res.ok) throw new Error();
+      form.reset();
+      show("Thanks! We'll get back to you soon.", true);
+    } catch {
+      show(`Your message didn't go through. Please call ${SITE.phone}.`);
+    }
+  });
+}
+</script>
+</body>
+</html>
