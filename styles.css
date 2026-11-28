@@ -124,6 +124,9 @@ header.site { position: sticky; top: 0; z-index: 20; background: var(--bg); box-
 .photo.square { aspect-ratio: 7 / 5; object-fit: contain; box-shadow: none }
 .photo.wide { aspect-ratio: 16 / 7 }
 
+.ins-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 0 40px }
+.ins-list li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 17px }
+
 /* ---------- Cards / grids ---------- */
 .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)) }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px }

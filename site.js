@@ -18,6 +18,13 @@ const SITE = {
   ],
   // Link to the donation page (e.g. a research fund or Lupus Foundation chapter page).
   donateUrl: "",
+  // Insurance plans accepted (shown on Care & Services and Contact Us)
+  insurance: [
+    "Aetna", "CareFirst", "Cigna", "First Health", "Geisinger Health Plan", "HealthSmart/Accel",
+    "Johns Hopkins Health Plans", "MultiPlan", "Pennsylvania's Preferred Health Networks (PPHN)",
+    "Point Comfort Underwriters", "Private Healthcare Systems (PHCS)",
+    "Veterans Affairs Community Care Network (Optum-VACCN)",
+  ],
   // Epic MyChart login link for the practice. When filled in, a "MyChart Login" tab appears.
   mychartUrl: "",
   // HIPAA-compliant form service URL (e.g. Jotform HIPAA, Formstack). Empty = forms show print/fax option.
@@ -122,6 +129,8 @@ function fillSettings() {
     else if (SITE[key]) el.textContent = SITE[key];
   });
   document.querySelectorAll("[data-map]").forEach(a => (a.href = SITE.mapUrl));
+  document.querySelectorAll("[data-insurance]").forEach(ul =>
+    (ul.innerHTML = SITE.insurance.map(name => `<li>${name}</li>`).join("")));
 }
 
 renderChrome();
