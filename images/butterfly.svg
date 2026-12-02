@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" fill="none" stroke="#6b3fa0" stroke-width=".6" stroke-linejoin="round" stroke-linecap="round">
+  <g id="w">
+    <path d="M31 25C26 12 15 4 8 7 2 10 4 22 13 26c6 3 13 2 18-1z"/>
+    <path d="M31 27c-5 1-14 5-17 12-2 6 3 10 9 7 5-3 7-11 8-19z"/>
+    <path d="M27 21C22 14 15 10 11 11M27 30c-4 3-8 7-9 11"/>
+  </g>
+  <use href="#w" transform="matrix(-1 0 0 1 64 0)"/>
+  <path d="M32 18v26M32 18c-1-5-4-9-7-11M32 18c1-5 4-9 7-11"/>
+</svg>

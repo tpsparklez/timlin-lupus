@@ -41,8 +41,17 @@ const PAGES = [
   ["contact.html", "Contact Us"],
 ];
 
-const LOGO = `<svg viewBox="0 0 48 56" aria-hidden="true">
-  <path d="M30 4C16 2 4 14 6 30c2 15 14 24 26 22 9-2 12-10 7-16-4-5-10-4-11-9-1-6 9-8 9-15 0-4-3-7-7-8z" fill="#a3283a"/>
+const LOGO = `<svg viewBox="0 0 64 56" aria-hidden="true">
+  <defs>
+    <linearGradient id="bf-up" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b6fd0"/><stop offset="1" stop-color="#4a2a82"/></linearGradient>
+  </defs>
+  <g id="bf-wing">
+    <path d="M31 25C26 12 15 4 8 7 2 10 4 22 13 26c6 3 13 2 18-1z" fill="url(#bf-up)"/>
+    <path d="M31 27c-5 1-14 5-17 12-2 6 3 10 9 7 5-3 7-11 8-19z" fill="#b99ae0"/>
+  </g>
+  <use href="#bf-wing" transform="matrix(-1 0 0 1 64 0)"/>
+  <rect x="30.6" y="17" width="2.8" height="28" rx="1.4" fill="#2f1b57"/>
+  <path d="M32 18c-1-5-4-9-7-11M32 18c1-5 4-9 7-11" stroke="#2f1b57" stroke-width="1.4" fill="none" stroke-linecap="round"/>
 </svg>`;
 
 const phoneLink = (cls = "") =>
@@ -54,7 +63,10 @@ function renderChrome() {
   const top = document.createElement("div");
   top.className = "topstrip";
   top.innerHTML = `
-    <span>Board-certified rheumatology · Lupus and lupus nephritis</span>
+    <span class="contact-line">
+      ${phoneLink()} <span class="sep">·</span> Fax ${SITE.fax} <span class="sep">·</span>
+      <a href="${SITE.mapUrl}" target="_blank" rel="noopener">${SITE.street}, ${SITE.city}</a>
+    </span>
     <span class="actions">
       <a class="pill" href="research.html#mri"><span class="dot"></span>Recruiting for MRI study soon</a>
       <a class="pill donate" href="research.html#donate">Donate</a>
@@ -63,26 +75,17 @@ function renderChrome() {
   const header = document.createElement("header");
   header.className = "site";
   header.innerHTML = `
-    <div class="head">
-      <div class="head-contact">
-        <div class="pf">P: ${phoneLink()}<br>F: ${SITE.fax}</div>
-        <div>Timlin Lupus, Rosedale:<br><a href="${SITE.mapUrl}" target="_blank" rel="noopener">${SITE.street}, ${SITE.city}</a></div>
-      </div>
+    <nav class="bar" aria-label="Main">
       <a class="wordmark" href="index.html" aria-label="${SITE.name}, home">
         ${LOGO}
-        <span><b>TIMLIN</b><small>LUPUS &amp; LUPUS NEPHRITIS</small></span>
+        <span><b>Timlin</b><small>Lupus &amp; Lupus Nephritis</small></span>
       </a>
-      <div class="head-btns">
-        <a class="sq wine" href="contact.html">Schedule an appointment</a>
-        <a class="sq ink" href="contact.html">Contact us</a>
-      </div>
-    </div>
-    <nav class="tabs" aria-label="Main">
       <ul class="menu" id="menu">
         ${PAGES.map(([href, label]) =>
           `<li><a href="${href}" ${href === here ? 'aria-current="page"' : ""}>${label}</a></li>`).join("")}
         ${SITE.mychartUrl ? `<li><a href="${SITE.mychartUrl}" target="_blank" rel="noopener">MyChart Login</a></li>` : ""}
       </ul>
+      <a class="btn cta" href="contact.html">Request an appointment</a>
     </nav>`;
 
   const footer = document.createElement("footer");
@@ -115,9 +118,6 @@ function renderChrome() {
   document.body.prepend(top);
   document.body.append(footer);
 
-  // Keep the current tab in view on narrow screens
-  const current = header.querySelector('[aria-current="page"]');
-  if (current) current.scrollIntoView({ block: "nearest", inline: "center" });
 }
 
 /* Fill any element marked data-site="phone" etc. with the setting */
