@@ -80,7 +80,7 @@
     if (missing.length) { missing[0].focus(); show("Please add your name, email and a message."); return; }
 
     if (!SITE.formEndpoint) {
-      show(`Online messages aren't set up yet. Please call ${SITE.phone} or email ${SITE.email}.`);
+      show("Online messages aren't set up yet. Our phone and email are coming soon.");
       return;
     }
     try {
@@ -89,7 +89,7 @@
       form.reset();
       show("Thanks! We'll get back to you soon.", true);
     } catch {
-      show(`Your message didn't go through. Please call ${SITE.phone}.`);
+      show("Your message didn't go through. Please try again later.");
     }
   });
 }

@@ -5,9 +5,9 @@ const SITE = {
   name: "Timlin Lupus and Lupus Nephritis",
   doctor: "Homa Timlin, MD, MSc, MRCP, CCST",
   tagline: "Homa Timlin, MD, MSc, MRCP, CCST · Rheumatology",
-  phone: "(410) 555-0123",                  // TODO: real office phone
-  fax: "(410) 555-0124",                    // TODO: real fax
-  email: "office@timlinlupus.com",          // TODO: real email
+  phone: "Coming soon",                    // replace with the real number, e.g. "(410) 555-0123"
+  fax: "Coming soon",
+  email: "Coming soon",
   street: "6830 Hospital Drive, Unit 104",
   city: "Rosedale, MD 21237",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=6830+Hospital+Drive+Unit+104+Rosedale+MD+21237",
@@ -54,8 +54,15 @@ const LOGO = `<svg viewBox="0 0 64 56" aria-hidden="true">
   <path d="M32 18c-1-5-4-9-7-11M32 18c1-5 4-9 7-11" stroke="#2f1b57" stroke-width="1.4" fill="none" stroke-linecap="round"/>
 </svg>`;
 
+// Show the phone as a tap-to-call link once it's a real number; otherwise plain text
 const phoneLink = (cls = "") =>
-  `<a class="${cls}" href="tel:${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a>`;
+  /\d/.test(SITE.phone)
+    ? `<a class="${cls}" href="tel:${SITE.phone.replace(/\D/g, "")}">${SITE.phone}</a>`
+    : `<span class="${cls}">${SITE.phone}</span>`;
+
+// Same idea for email
+const emailLink = () =>
+  SITE.email.includes("@") ? `<a href="mailto:${SITE.email}">${SITE.email}</a>` : SITE.email;
 
 function renderChrome() {
   const here = location.pathname.split("/").pop() || "index.html";
@@ -64,7 +71,7 @@ function renderChrome() {
   top.className = "topstrip";
   top.innerHTML = `
     <span class="contact-line">
-      ${phoneLink()} <span class="sep">·</span> Fax ${SITE.fax} <span class="sep">·</span>
+      Phone: ${phoneLink()} <span class="sep">·</span> Fax: ${SITE.fax} <span class="sep">·</span>
       <a href="${SITE.mapUrl}" target="_blank" rel="noopener">${SITE.street}, ${SITE.city}</a>
     </span>
     <span class="actions">
@@ -99,7 +106,7 @@ function renderChrome() {
       <div><h4>Contact</h4><ul>
         <li>Phone: ${phoneLink()}</li>
         <li>Fax: ${SITE.fax}</li>
-        <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
+        <li>Email: ${emailLink()}</li>
       </ul></div>
       <div><h4>Location</h4><ul>
         <li>${SITE.street}</li><li>${SITE.city}</li>
