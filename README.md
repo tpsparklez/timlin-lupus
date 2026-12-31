@@ -13,5 +13,8 @@ Every page reads the phone, fax, email, hours and links from the `SITE` settings
 
 The photo is in `images/dr-timlin.jpg`.
 
+## Custom domain
+The site is served at https://timlinadvancedlupus.com (set by the `CNAME` file). The domain is registered at Namecheap.
+
 ## Hosting on GitHub Pages
 Upload everything in this folder, including the `images` folder, to a repo. Then go to Settings → Pages → Deploy from branch → `main` / root.
