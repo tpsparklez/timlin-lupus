@@ -121,9 +121,12 @@ function renderChrome() {
       <span>© ${new Date().getFullYear()} ${SITE.name}</span>
     </div>`;
 
-  document.body.prepend(header);
-  document.body.prepend(top);
-  document.body.append(footer);
+  // site.js loads at the very top of <body>, so the header is in place
+  // before the page draws (no jump). The footer waits for the rest of the page.
+  const here_ = document.currentScript;
+  if (here_) here_.before(top, header);
+  else { document.body.prepend(header); document.body.prepend(top); }
+  whenReady(() => document.body.append(footer));
 
 }
 
@@ -140,5 +143,10 @@ function fillSettings() {
     (ul.innerHTML = SITE.insurance.map(name => `<li>${name}</li>`).join("")));
 }
 
+function whenReady(fn) {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+  else fn();
+}
+
 renderChrome();
-fillSettings();
+whenReady(fillSettings);
