@@ -121,11 +121,10 @@ function renderChrome() {
       <span>© ${new Date().getFullYear()} ${SITE.name}</span>
     </div>`;
 
-  // site.js loads at the very top of <body>, so the header is in place
-  // before the page draws (no jump). The footer waits for the rest of the page.
-  const here_ = document.currentScript;
-  if (here_) here_.before(top, header);
-  else { document.body.prepend(header); document.body.prepend(top); }
+  // Always put the top bar and header at the very start of the page.
+  // site.js loads at the top of <body>, so this happens before the page draws.
+  // The footer waits for the rest of the page.
+  document.body.prepend(top, header);
   whenReady(() => document.body.append(footer));
 
 }
