@@ -82,7 +82,7 @@ function renderChrome() {
   const header = document.createElement("header");
   header.className = "site";
   header.innerHTML = `
-    <nav class="bar" aria-label="Main">
+    <nav class="navbar" aria-label="Main">
       <a class="wordmark" href="index.html" aria-label="${SITE.name}, home">
         ${LOGO}
         <span><b>Timlin</b><small>Lupus &amp; Lupus Nephritis</small></span>
